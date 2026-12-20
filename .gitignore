@@ -1,0 +1,5 @@
+# Persönliche Daten gehören nie ins Repository
+startgelder.json
+*Sicherung*.json
+*.pdf
+.DS_Store

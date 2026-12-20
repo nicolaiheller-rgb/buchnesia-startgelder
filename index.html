@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startgelder Turniere</title>
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f7f7fa,#2c2c2e);
+--ink:light-dark(#1d1d1f,#f5f5f7);--sub:light-dark(#6e6e73,#98989d);--line:light-dark(#e5e5ea,#38383a);
+--blue:light-dark(#007aff,#0a84ff);--green:light-dark(#248a3d,#30d158);--red:light-dark(#d70015,#ff453a);--orange:light-dark(#c93400,#ff9f0a);
+--tint:light-dark(#e8f1ff,#0a2a4d);--gtint:light-dark(#e3f5e8,#0f2e17);--rtint:light-dark(#fde8ea,#3a1416);--otint:light-dark(#fff1e0,#3a2508)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
+header{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:28px 0 16px}
+header .t{flex:1 1 260px}
+h1{font:700 clamp(32px,5vw,44px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.club{color:var(--sub);margin:6px 0 0;font-size:15px}
+.club button{all:unset;cursor:pointer;color:var(--sub)}
+.club button:focus-visible{outline:2px solid var(--blue);border-radius:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);background:var(--card);border-radius:99px;padding:6px 12px;min-height:32px}
+.pill{border:0;font:inherit;font-size:13px;cursor:pointer}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.pill.l i{background:var(--orange)}.pill.w i{background:var(--blue)}
+button,.btn{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--card);color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:1px}
+button.p{background:var(--blue);color:#fff}
+button.q{background:var(--tint);color:var(--blue)}
+button:disabled{opacity:.4;cursor:default}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:8px 0 20px}
+.kpi{background:var(--card);border-radius:18px;padding:16px 18px}
+.kpi b{display:block;font:700 28px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--sub);font-size:14px}
+.kpi.g b{color:var(--green)}.kpi.r b{color:var(--red)}.kpi.o b{color:var(--orange)}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:light-dark(#e3e3e8,#1c1c1e);border-radius:12px;padding:3px;flex:1 1 340px;max-width:520px}
+.seg button{min-height:38px;border-radius:9px;background:none;color:var(--ink);font-weight:500;padding:0 10px}
+.seg button[aria-selected=true]{background:light-dark(#fff,#48484a);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sp{flex:1}
+.card{background:var(--card);border-radius:18px;overflow:hidden}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:0;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.mx th{font-size:13px;font-weight:600;color:var(--sub);padding:10px 4px;vertical-align:bottom}
+.mx th button{all:unset;cursor:pointer;display:block;padding:4px 6px;border-radius:8px;color:var(--ink);font-size:14px}
+.mx th button small{display:block;color:var(--sub);font-weight:500;font-size:13px}
+.mx th button:hover{background:var(--card2)}
+.mx th button:focus-visible{outline:2px solid var(--blue)}
+.mx .n{position:sticky;left:0;background:var(--card);z-index:1;text-align:left;padding:0 12px 0 16px;min-width:128px;font-weight:500}
+.mx .n button{all:unset;cursor:pointer;display:flex;flex-direction:column;min-height:44px;justify-content:center}
+.mx .n button small{color:var(--sub);font-size:13px;font-weight:400}
+.mx .n button:focus-visible{outline:2px solid var(--blue);border-radius:6px}
+.mx td.c{padding:3px}
+.mx .cell{width:100%;min-width:58px;min-height:44px;border-radius:10px;background:none;color:var(--sub);font-weight:500;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.mx .cell:hover{background:var(--card2)}
+.mx .cell.on{background:var(--tint);color:var(--blue);font-weight:600}
+.mx .cell.half{background:light-dark(#efe9ff,#2a2250);color:light-dark(#5b3cc4,#b9a6ff)}
+.mx .cell.multi{background:var(--gtint);color:var(--green)}
+.mx .cell small{font-size:13px;font-weight:500;opacity:.8}
+.mx .cell .dot{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.mx .tot{font-weight:600;padding:0 16px;text-align:right}
+.mx tr.sec td{background:var(--card2);text-align:left;padding:10px 16px;font-size:13px;color:var(--sub);font-weight:600}
+.mx tr.sec td .n{background:var(--card2)}
+.mx tfoot td{font-weight:700;padding:12px 4px;border-bottom:0}
+.mx tfoot .n{font-weight:700}
+.hint{color:var(--sub);font-size:14px;margin:12px 4px 0}
+.adds{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.list{display:grid;gap:12px}
+.row{background:var(--card);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:center}
+.row .nm{font-weight:600;font-size:17px}
+.row .nm small{display:block;color:var(--sub);font-weight:400;font-size:14px}
+.row label{font-size:13px;color:var(--sub);display:block}
+.row .v{font-weight:600;font-variant-numeric:tabular-nums}
+.money{display:flex;align-items:center;gap:4px;background:var(--card2);border-radius:10px;padding:0 10px;min-height:40px;max-width:140px}
+.money input{all:unset;width:100%;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;min-height:40px}
+.badge{display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.badge.g{background:var(--gtint);color:var(--green)}.badge.r{background:var(--rtint);color:var(--red)}.badge.o{background:var(--otint);color:var(--orange)}.badge.n{background:var(--card2);color:var(--sub)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button{min-height:40px;font-size:14px;padding:0 12px;background:var(--tint)}
+.note{grid-column:1/-1;color:var(--sub);font-size:14px;margin-top:-4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:36px;border-radius:99px;font-size:14px;font-weight:500;background:var(--card);color:var(--ink);padding:0 14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.tc{background:var(--card);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.tc h3{margin:0;font:700 22px/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tc h3 .sp{flex:1}
+.tc .split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tc .split div{background:var(--card2);border-radius:12px;padding:10px 12px}
+.tc .split span{display:block;font-size:13px;color:var(--sub)}
+.tc .split b{font-size:18px;font-variant-numeric:tabular-nums}
+.tc .pay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.kv{display:grid;gap:8px}
+.kv div{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.kv div:last-child{border:0}
+.kv span{font-size:13px;color:var(--sub);display:block}
+.kv p{margin:0;flex:1;overflow-wrap:anywhere;font-size:15px}
+.kv button{min-height:36px;padding:0 10px;font-size:13px;background:var(--tint);flex:none}
+.qr{width:132px;background:#fff;border-radius:12px;padding:8px;text-align:center}
+.qr svg{display:block;width:100%;height:auto}
+.qr small{display:block;color:#6e6e73;font-size:13px;line-height:1.2;margin-top:4px}
+.tc .foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tc .foot .money{max-width:160px}
+dialog{border:0;border-radius:22px;padding:0;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.dh{display:flex;align-items:center;gap:8px;padding:14px 14px 6px 20px}
+.dh h2{margin:0;font-size:19px;flex:1}
+.db{padding:6px 20px 20px;display:grid;gap:12px}
+.db label{font-size:13px;color:var(--sub);display:grid;gap:4px}
+.db input,.db select,.db textarea{font:inherit;font-size:16px;border:0;border-radius:12px;background:var(--card2);color:var(--ink);padding:10px 12px;min-height:44px;width:100%}
+.db .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.db .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.db .btns .sp{flex:1}
+.danger{color:var(--red)!important;background:var(--rtint)!important}
+.opts{display:grid;gap:8px}
+.chk{display:flex!important;grid-template-columns:none!important;align-items:center;gap:12px!important;background:var(--card2);border-radius:12px;padding:0 14px;min-height:48px;font-size:16px!important;color:var(--ink)!important;cursor:pointer}
+.chk input{width:20px!important;height:20px;min-height:0!important;accent-color:var(--blue);padding:0!important}
+.opts button{display:flex;justify-content:space-between;align-items:center;background:var(--card2);color:var(--ink);font-weight:500;text-align:left}
+.opts button[aria-pressed=true]{background:var(--blue);color:#fff}
+.opts button span{opacity:.75;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:light-dark(#1d1d1f,#f5f5f7);color:light-dark(#fff,#1d1d1f);padding:10px 18px;border-radius:99px;font-size:15px;font-weight:500;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.welcome{background:var(--card);border-radius:20px;padding:24px;margin-bottom:20px;display:grid;gap:12px}
+.welcome h2{margin:0;font-size:24px}.welcome p{margin:0;color:var(--sub);max-width:62ch}
+.welcome .btns,.db .row2{display:flex;gap:10px;flex-wrap:wrap}
+.empty{color:var(--sub);text-align:center;padding:28px}
+[hidden]{display:none!important}
+.seas{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+.seas button{min-height:36px;border-radius:99px;font-size:15px;font-weight:600;background:var(--card);color:var(--ink);padding:0 16px}
+.seas button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seas button[data-s="+"]{color:var(--blue);padding:0 14px}
+.carry{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;cursor:pointer}
+.carry span{flex:1}.carry b{display:block;font-weight:600}.carry small{color:var(--sub);font-size:14px}
+.carry input{appearance:none;width:51px;height:31px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:.2s}
+.carry input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:.2s}
+.carry input:checked{background:var(--green)}.carry input:checked::after{left:22px}
+.st th,.st td{padding:10px 14px;text-align:right;font-variant-numeric:tabular-nums}
+.st th{font-size:14px;color:var(--ink)}
+.st th small,.st td small{display:block;color:var(--sub);font-size:13px;font-weight:400}
+.st .l{text-align:left;position:sticky;left:0;background:var(--card);font-weight:500}
+.st tfoot td{font-weight:700;border-bottom:0}
+.mxbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.mxbar .seg{flex:0 1 320px}
+.mxbar p{margin:0;color:var(--sub);font-size:14px;flex:1 1 240px}
+.mx .cell.gone{background:none;outline:1.5px dashed var(--red);outline-offset:-3px;color:var(--red)}
+.mx .cell.gone small{text-decoration:line-through}
+.mx .cell.chg{box-shadow:inset 0 0 0 2px var(--orange)}
+.mx .cell.new{box-shadow:inset 0 0 0 2px var(--green)}
+.mx .tot small,.mx tfoot small{display:block;color:var(--sub);font-weight:500;font-size:13px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--sub);font-size:14px;margin:12px 4px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.legend .a{outline:1.5px dashed var(--red);outline-offset:-2px}.legend .b{box-shadow:inset 0 0 0 2px var(--green)}.legend .c{box-shadow:inset 0 0 0 2px var(--orange)}
+.cmp{font-size:13px;color:var(--sub)}
+.cmp b{color:var(--ink)}
+.row .plan{color:var(--sub);text-decoration:line-through;font-weight:500;margin-right:6px}
+.tc .was{color:var(--sub);font-size:14px;margin-top:-6px}
+.tc .was b{color:var(--ink);font-weight:600}
+@media(max-width:760px){
+ .bar>.seg{flex-basis:100%;max-width:none;grid-auto-flow:row;grid-template-columns:1fr 1fr}.seg button{padding:0 4px;font-size:14px}
+ .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .row .nm{grid-column:1/-1}
+ .row .acts{grid-column:1/-1;justify-content:flex-start}
+ .tc .pay{grid-template-columns:1fr}
+ .qr{width:160px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<header>
+ <div class="t"><h1 id="ttl">Startgelder</h1><div class="seas" id="seas"></div><p class="club"><button id="edSeason" title="Titel bearbeiten"></button></p></div>
+ <button class="pill" id="st" title="Speicherort und Sicherung"><i></i><span>Gespeichert</span></button>
+ <button id="undo" disabled title="Rückgängig (⌘Z)">Rückgängig</button>
+ <button class="q" id="inst" hidden>App installieren</button>
+</header>
+<section class="welcome" id="welcome" hidden><h2>Willkommen</h2><p>Die App speichert alles in einer Datei <b>startgelder.json</b> in einem Ordner deiner Wahl, zum Beispiel in OneDrive oder iCloud Drive. Nichts davon landet im Internet.</p><div class="btns"><button class="p" id="wDir">Datenordner wählen</button><button class="q" id="wImp">Sicherung laden …</button></div></section>
+<section class="kpis" id="kpis"></section>
+<div class="bar">
+ <div class="seg" role="tablist" id="tabs">
+  <button role="tab" data-v="anm" aria-selected="true">Anmeldungen</button>
+  <button role="tab" data-v="mit" aria-selected="false">Mitglieder</button>
+  <button role="tab" data-v="ueb" aria-selected="false">Überweisungen</button>
+  <button role="tab" data-v="sai" aria-selected="false">Saison</button>
+ </div>
+ <span class="sp"></span>
+ <button class="q" id="pdf">PDF exportieren</button>
+</div>
+<section id="v-anm">
+ <div class="mxbar"><div class="seg" role="tablist" id="layer"><button role="tab" data-l="plan" aria-selected="false">Geplant</button><button role="tab" data-l="regs" aria-selected="true">Tatsächlich</button></div><p id="layerInfo"></p></div>
+ <div class="card scroll"><table class="mx" id="mx"></table></div>
+ <p class="hint">Tippen trägt den Standard ein (Tanzmariechen 1 Start, Tanzpaar ½ Start) oder entfernt ihn. Gedrückt halten oder Rechtsklick für ½, 1½ oder 2 Starts. Auf Turnier oder Namen tippen zum Bearbeiten.</p>
+ <div class="legend" id="legend"><span><i class="a"></i>Abgemeldet</span><span><i class="b"></i>Nachgemeldet</span><span><i class="c"></i>Geändert</span></div>
+ <div class="adds"><button class="q" id="addP">Person hinzufügen</button><button class="q" id="addG">Gruppe hinzufügen</button><button class="q" id="addT">Turnier hinzufügen</button><span class="sp"></span><button class="q" id="copyPlan">Plan als tatsächlich übernehmen</button></div>
+</section>
+<section id="v-mit" hidden>
+ <label class="carry" id="carryRow"><span><b id="carryT"></b><small id="carryS"></small></span><input type="checkbox" id="carry" role="switch"></label>
+ <div class="filters" id="mf" hidden></div>
+ <div class="list" id="ml"></div>
+</section>
+<section id="v-ueb" hidden>
+ <div class="tg" id="tl"></div>
+</section>
+<section id="v-sai" hidden>
+ <div class="card scroll" id="sv"></div>
+ <p class="hint">Stand über alle Hälften: Gezahlt minus tatsächliche Startgelder. Verrechnetes Guthaben zählt nur einmal, in der letzten Hälfte.</p>
+</section>
+<dialog id="dlg"><div class="dh"><h2 id="dt"></h2><button id="dx" aria-label="Schließen">Fertig</button></div><div class="db" id="dbd"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="impFile" accept=".json,application/json" hidden>
+</div>
+<script src="vendor/qrcode.js"></script>
+<script id="main">
+{
+const $=i=>document.getElementById(i);
+const LS='startgelder-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>(Math.round(n*100)/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const eur0=n=>(Math.round(n*100)/100).toLocaleString('de-DE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const num=s=>{const v=parseFloat(String(s).replace(/\s|€/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(v)?v:0};
+const frac=k=>({0.5:'½',1:'1',1.5:'1½',2:'2',2.5:'2½',3:'3'}[k]||String(k).replace('.',','));
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+
+const EMPTY=()=>({rev:0,club:'KK Buchnesia Nürnberg',seasons:[{id:'h1',title:'Hälfte 1',tournaments:[],people:[],groups:[]}],cur:'h1'});
+let S=EMPTY();
+let hist=[],view='anm',layer='regs',filter='alle',pubT=null,art=null,artTried=false;
+try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.rev>=S.rev)S=l}catch(e){}
+
+const fee=t=>t.fee||0;
+const C=()=>S.seasons.find(s=>s.id===S.cur)||S.seasons[0];
+const migrate=()=>{
+  if(!S.seasons){S.seasons=[{id:'h1',title:S.title||'Hälfte 1',tournaments:S.tournaments,people:S.people,groups:S.groups}];S.cur='h1';delete S.title;delete S.tournaments;delete S.people;delete S.groups}
+  S.seasons.forEach(s=>[...s.people,...s.groups].forEach(x=>{x.regs=x.regs||{};if(!x.plan)x.plan={...x.regs}}));
+};
+migrate();
+const pTot=(p,L='regs')=>C().tournaments.reduce((a,t)=>a+(p[L][t.id]||0)*fee(t),0);
+const gTot=(g,L='regs')=>C().tournaments.reduce((a,t)=>a+(g[L][t.id]||0)*fee(t),0);
+const tSolo=(t,L='regs')=>C().people.reduce((a,p)=>a+(p[L][t.id]||0)*fee(t),0);
+const tGrp=(t,L='regs')=>C().groups.reduce((a,g)=>a+(g[L][t.id]||0)*fee(t),0);
+const tTot=(t,L='regs')=>tSolo(t,L)+tGrp(t,L);
+const allTot=L=>C().tournaments.reduce((a,t)=>a+tTot(t,L),0);
+const sTot=(s,p)=>s.tournaments.reduce((a,t)=>a+(p.regs[t.id]||0)*fee(t),0);
+const sIdx=()=>S.seasons.indexOf(C());
+/* Übertrag: Saldo der Vorhälfte (Gezahlt − Startgelder), wenn diese Hälfte verrechnet */
+function carryIn(p,s=C()){const i=S.seasons.indexOf(s);if(i<1||!s.carry)return 0;const prev=S.seasons[i-1],q=prev.people.find(x=>x.id===p.id);if(!q||q.settled)return 0;return r2((q.paid||0)+carryIn(q,prev)-sTot(prev,q))}
+function carriedOut(p,s=C()){const n=S.seasons[S.seasons.indexOf(s)+1];return !!(n&&n.carry&&n.people.some(x=>x.id===p.id))}
+const changed=x=>C().tournaments.some(t=>(x.plan[t.id]||0)!==(x.regs[t.id]||0));
+const r2=n=>Math.round(n*100)/100;
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg||'Kopiert')}catch(e){toast('Kopieren nicht möglich')}}
+function status(kind,txt){const s=$('st');s.className='pill '+kind;s.lastElementChild.textContent=txt}
+
+function change(fn,keepOpen){
+  hist.push(JSON.stringify(S));if(hist.length>80)hist.shift();
+  fn();S.rev=(S.rev||0)+1;persist();render();if(!keepOpen&&$('dlg').open&&!keepOpen)0;
+}
+/* ---------- Speichern: Datei im gewählten Ordner + Browser ---------- */
+const FILE='startgelder.json',canDir='showDirectoryPicker' in window;
+let dir=null,dirOk=false;
+const idb=(mode,fn)=>new Promise((ok,no)=>{const r=indexedDB.open('startgelder',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>no(r.error);r.onsuccess=()=>{const tx=r.result.transaction('kv',mode),st=tx.objectStore('kv'),q=fn(st);tx.oncomplete=()=>ok(q?.result);tx.onerror=()=>no(tx.error)}});
+const idbGet=k=>idb('readonly',s=>s.get(k)),idbSet=(k,v)=>idb('readwrite',s=>s.put(v,k));
+function persist(){
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  status('w','Speichert …');clearTimeout(pubT);pubT=setTimeout(writeFile,600);
+}
+async function writeFile(){
+  if(!dir||!dirOk){status('l',canDir?'Nur im Browser gespeichert':'Im Browser gespeichert');return}
+  try{const fh=await dir.getFileHandle(FILE,{create:true}),w=await fh.createWritable();await w.write(JSON.stringify(S,null,1));await w.close();status('','Gespeichert in '+(dir.name||'Ordner'))}
+  catch(e){dirOk=false;status('l','Ordner nicht erreichbar – tippen')}
+}
+async function readFile(){try{const fh=await dir.getFileHandle(FILE);const f=await fh.getFile();return JSON.parse(await f.text())}catch(e){return null}}
+function adopt(d,msg){if(!d||!d.seasons&&!d.people)return toast('Keine gültige Startgeld-Datei');hist.push(JSON.stringify(S));S=d;migrate();if(!S.seasons.some(s=>s.id===S.cur))S.cur=S.seasons[0].id;persist();render();if(msg)toast(msg)}
+async function connect(h){dir=h;dirOk=true;await idbSet('dir',h).catch(()=>{});const d=await readFile();
+  if(d&&(d.seasons||d.people)){adopt(d,'Daten aus '+FILE+' geladen')}else{await writeFile();toast(FILE+' angelegt')}}
+async function pickDir(){if(!canDir)return toast('Ordner wählen geht in Edge oder Chrome am Computer');try{const h=await showDirectoryPicker({id:'startgelder',mode:'readwrite'});await connect(h);close()}catch(e){}}
+async function regrant(){if(!dir)return pickDir();try{if(await dir.requestPermission({mode:'readwrite'})==='granted'){dirOk=true;const d=await readFile();if(d&&(d.rev||0)>=(S.rev||0))adopt(d);else await writeFile();status('','Gespeichert in '+dir.name)}}catch(e){}}
+(async()=>{if(!canDir){status('l','Im Browser gespeichert');return}try{const h=await idbGet('dir');if(!h){status('l','Nur im Browser gespeichert');return}dir=h;
+  if(await h.queryPermission({mode:'readwrite'})==='granted'){dirOk=true;const d=await readFile();if(d&&(d.rev||0)>=(S.rev||0)){S=d;migrate();render()}status('','Gespeichert in '+h.name)}
+  else status('l','Zugriff erlauben – tippen')}catch(e){status('l','Nur im Browser gespeichert')}})();
+function backupName(){return `Startgelder Sicherung ${new Date().toLocaleDateString('de-DE')}.json`}
+function saveBlob(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+$('impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{adopt(JSON.parse(await f.text()),'Sicherung geladen')}catch(err){toast('Datei konnte nicht gelesen werden')}};
+$('st').onclick=()=>{if(dir&&!dirOk)return regrant();
+  open('Speicherort',`<p class="cmp" style="margin:0">${dir?`Deine Daten liegen in <b>${esc(dir.name)}/${FILE}</b> und zusätzlich in diesem Browser.`:canDir?'Deine Daten liegen bisher nur in diesem Browser. Wähle einen Ordner, z. B. in OneDrive oder iCloud Drive, damit sie sicher in einer Datei liegen.':'In diesem Browser werden die Daten nur hier gespeichert. Sichere sie regelmäßig als Datei.'}</p>
+  <div class="row2">${canDir?`<button class="p" id="sDir">${dir?'Anderen Ordner wählen':'Datenordner wählen'}</button>`:''}<button class="q" id="sExp">Sicherung speichern</button><button class="q" id="sImp">Sicherung laden …</button></div>`,()=>{
+    if($('sDir'))$('sDir').onclick=pickDir;$('sExp').onclick=()=>{saveBlob(backupName(),new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));toast('Sicherung gespeichert')};$('sImp').onclick=()=>$('impFile').click()});
+};
+$('wDir').onclick=pickDir;$('wImp').onclick=()=>$('impFile').click();
+if(!canDir)$('wDir').hidden=true;
+$('undo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());migrate();S.rev=(S.rev||0)+1;persist();render();toast('Rückgängig gemacht')};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('undo').click()}});
+
+/* ---------- KPIs ---------- */
+function kpis(){
+  const soll=C().people.reduce((a,p)=>a+pTot(p),0), grp=C().groups.reduce((a,g)=>a+gTot(g),0);
+  let open=0,refund=0;C().people.forEach(p=>{const d=r2((p.paid||0)+carryIn(p)-pTot(p));if(p.settled||carriedOut(p))return;if(d<0)open-=d;else refund+=d});
+  let toSend=0,back=0;C().tournaments.forEach(t=>{const d=r2(tTot(t)-(t.sent||0));if(d>0)toSend+=d;else back-=d});
+  const plan=allTot('plan'),dv=r2(soll+grp-plan);
+  $('kpis').innerHTML=[
+    ['',eur(soll+grp),`Startgelder tatsächlich · geplant ${eur(plan)}${dv?` (${dv>0?'+':'−'}${eur(Math.abs(dv))})`:''}`],
+    [open?'r':'g',eur(open),'Noch offen bei Mitgliedern'],
+    [refund?'o':'g',eur(refund),'An Mitglieder zu erstatten'],
+    [toSend?'r':back?'o':'g',toSend?eur(toSend):eur(back),toSend?'Noch an Turniere zu überweisen'+(back?' · '+eur(back)+' zurückzufordern':''):back?'Von Turnieren zurückzufordern':'Turniere ausgeglichen']
+  ].map(([c,b,s])=>`<div class="kpi ${c}"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+}
+
+/* ---------- Matrix ---------- */
+function cellHTML(kind,x,t){
+  const k=x[layer][t.id]||0,pk=x.plan[t.id]||0,ist=layer==='regs';
+  const amt=k*fee(t);let cls=!k?'':kind==='g'?(k>1?'multi':'on'):(k<1?'half':k>1?'multi':'on');
+  const lab=k?(kind==='g'?k+'×':frac(k)):'';let note='';
+  if(ist&&pk!==k){if(!k){cls='gone';note=', abgemeldet'}else if(!pk){cls+=' new';note=', nachgemeldet'}else{cls+=' chg';note=', geplant '+(kind==='g'?pk+'×':frac(pk))}}
+  const body=k?`${esc(lab)}<small>${eur0(amt)} €</small>`:cls==='gone'?`–<small>${eur0(pk*fee(t))} €</small>`:'<span class="dot"></span>';
+  return `<td class="c"><button class="cell ${cls}"="${kind}" data-i="${esc(x.id)}" data-t="${esc(t.id)}" aria-label="${esc(t.name)}: ${k?lab+' Start, '+eur(amt):'nicht angemeldet'}${note}">${body}</button></td>`;
+}
+const totCell=(v,p)=>`<td class="tot">${eur(v)}${layer==='regs'&&r2(v)!==r2(p)?`<small>geplant ${eur(p)}</small>`:''}</td>`;
+function matrix(){
+  const T=C().tournaments;
+  const head=`<thead><tr><th class="n">Name</th>${T.map(t=>`<th><button data-et="${esc(t.id)}">${esc(t.name)}<small>${eur0(fee(t))} €</small></button></th>`).join('')}<th class="tot">Summe</th></tr></thead>`;
+  const sec=l=>`<tr class="sec"><td class="n">${l}</td><td colspan="${T.length+1}"></td></tr>`;
+  const pr=C().people.map(p=>`<tr><td class="n"><button data-ep="${esc(p.id)}">${esc(p.name)}<small>${p.unit<1?'Tanzpaar':'Tanzmariechen'}</small></button></td>${T.map(t=>cellHTML('p',p,t)).join('')}${totCell(pTot(p,layer),pTot(p,'plan'))}</tr>`).join('');
+  const gr=C().groups.map(g=>`<tr><td class="n"><button data-eg="${esc(g.id)}">${esc(g.name)}<small>Gruppe</small></button></td>${T.map(t=>cellHTML('g',g,t)).join('')}${totCell(gTot(g,layer),gTot(g,'plan'))}</tr>`).join('');
+  const foot=`<tfoot><tr><td class="n">Pro Turnier</td>${T.map(t=>{const a=tTot(t,layer),b=tTot(t,'plan');return `<td>${eur0(a)} €${layer==='regs'&&r2(a)!==r2(b)?`<small>${eur0(b)} €</small>`:''}</td>`}).join('')}${totCell(allTot(layer),allTot('plan'))}</tr></tfoot>`;
+  const nP=[...C().people,...C().groups].filter(changed).length;
+  $('layerInfo').textContent=layer==='plan'?'Du bearbeitest den Plan. Danach zahlen die Mitglieder.':nP?`${nP} mit Abweichung zum Plan · ${(()=>{const d=r2(allTot('regs')-allTot('plan'));return (d>0?'+':'−')+eur(Math.abs(d))})()}`:'Entspricht genau dem Plan.';
+  $('legend').hidden=layer==='plan';$('copyPlan').hidden=layer!=='plan';
+  $('layer').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===layer));
+  $('mx').innerHTML=head+'<tbody>'+sec('Tanzmariechen & Tanzpaare')+pr+sec('Gruppen')+gr+'</tbody>'+foot;
+}
+const findE=(k,i)=>(k==='p'?C().people:C().groups).find(x=>x.id===i);
+let lp=null,lpFired=false;
+$('mx').addEventListener('pointerdown',e=>{const b=e.target.closest('.cell');if(!b)return;lpFired=false;clearTimeout(lp);lp=setTimeout(()=>{lpFired=true;picker(b.dataset.k,b.dataset.i,b.dataset.t)},450)});
+['pointerup','pointerleave','pointercancel'].forEach(x=>$('mx').addEventListener(x,()=>clearTimeout(lp)));
+$('mx').addEventListener('contextmenu',e=>{const b=e.target.closest('.cell');if(!b)return;e.preventDefault();clearTimeout(lp);if(!lpFired)picker(b.dataset.k,b.dataset.i,b.dataset.t);lpFired=true});
+$('mx').addEventListener('click',e=>{
+  const b=e.target.closest('.cell');
+  if(b){if(lpFired){lpFired=false;return}
+    const x=findE(b.dataset.k,b.dataset.i),t=b.dataset.t;
+    if(b.dataset.k==='g'){picker('g',x.id,t);return}
+    change(()=>{const r=x[layer];if(r[t])delete r[t];else r[t]=layer==='regs'&&x.plan[t]?x.plan[t]:x.unit||1});return}
+  const et=e.target.closest('[data-et]');if(et)return editT(et.dataset.et);
+  const ep=e.target.closest('[data-ep]');if(ep)return editP(ep.dataset.ep);
+  const eg=e.target.closest('[data-eg]');if(eg)return editG(eg.dataset.eg);
+});
+
+/* ---------- Dialog ---------- */
+function open(title,html,bind){$('dt').textContent=title;$('dbd').innerHTML=html;bind&&bind();const d=$('dlg');if(!d.open)d.showModal()}
+const close=()=>$('dlg').close();
+$('dx').onclick=close;
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))close()});
+
+function picker(kind,id,tid){
+  const x=findE(kind,id),t=C().tournaments.find(t=>t.id===tid),L=layer,cur=x[L][tid]||0,pk=x.plan[tid]||0;
+  const opts=kind==='g'?[0,1,2,3,4,5,6].map(k=>[k,k?k+(k>1?' Starts':' Start'):'Nicht angemeldet']):[[0,'Nicht angemeldet'],[0.5,'½ · Tanzpaar-Anteil'],[1,'1 · Tanzmariechen'],[1.5,'1½ · Tanzmariechen + Tanzpaar'],[2,'2 · Zwei Starts']];
+  open(`${x.name} · ${t.name}`,`<p class="cmp" style="margin:0">${L==='plan'?'Geplant':'Tatsächlich'}${L==='regs'?` · geplant: <b>${pk?esc(kind==='g'?pk+'×':frac(pk))+' ('+eur(pk*fee(t))+')':'nicht angemeldet'}</b>`:''}</p><div class="opts">${opts.map(([k,l])=>`<button="${k}" aria-pressed="${k===cur}">${esc(l)}<span>${k?eur(k*fee(t)):''}</span></button>`).join('')}</div>`,()=>{
+    $('dbd').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;change(()=>{if(k)x[L][tid]=k;else delete x[L][tid]});close()});
+  });
+}
+function form(fields){return fields.map(([id,l,v,type,extra])=>type==='select'?`<label>${l}<select id="${id}">${extra.map(([a,b])=>`<option value="${a}" ${String(a)===String(v)?'selected':''}>${b}</option>`).join('')}</select></label>`:type==='area'?`<label>${l}<textarea id="${id}" rows="2">${esc(v)}</textarea></label>`:`<label>${l}<input id="${id}" type="${type||'text'}" value="${esc(v)}" ${extra||''}></label>`).join('')}
+function btns(del){return `<div class="btns">${del?'<button class="danger" id="fDel">Löschen</button>':''}<span class="sp"></span><button class="p" id="fOk">Sichern</button></div>`}
+function editT(id){
+  const isNew=!id,t=isNew?{id:uid('t'),name:'',fee:35,recipient:'',iban:'',purpose:'Startgelder '+(S.club||''),sent:0}:C().tournaments.find(x=>x.id===id);
+  open(isNew?'Neues Turnier':t.name,form([['fN','Name',t.name],['fF','Startgeld pro Start (€)',eur0(t.fee),'text','inputmode="decimal"'],['fD','Datum',t.date||'','date'],['fR','Empfänger',t.recipient],['fI','IBAN',t.iban,'text','autocomplete="off"'],['fP','Verwendungszweck',t.purpose,'area']])+btns(!isNew),()=>{
+    $('fOk').onclick=()=>{const n=$('fN').value.trim();if(!n)return $('fN').focus();change(()=>{Object.assign(t,{name:n,fee:num($('fF').value),date:$('fD').value,recipient:$('fR').value.trim(),iban:$('fI').value.replace(/\s/g,'').toUpperCase(),purpose:$('fP').value.trim()});if(isNew)C().tournaments.push(t)});close()};
+    if(!isNew)$('fDel').onclick=()=>{if($('fDel').dataset.c){change(()=>{C().tournaments=C().tournaments.filter(x=>x!==t);[...C().people,...C().groups].forEach(x=>{delete x.regs[t.id];delete x.plan[t.id]})});close()}else{$('fDel').dataset.c=1;$('fDel').textContent='Wirklich löschen?'}};
+  });
+}
+function editP(id){
+  const isNew=!id,p=isNew?{id:uid('p'),name:'',unit:1,paid:0,note:'',regs:{},plan:{}}:C().people.find(x=>x.id===id);
+  open(isNew?'Neue Person':p.name,form([['fN','Name',p.name],['fU','Standard beim Tippen',p.unit,'select',[[1,'Tanzmariechen · 1 Start'],[0.5,'Tanzpaar · ½ Start']]],['fZ','Bereits gezahlt (€)',eur0(p.paid||0),'text','inputmode="decimal"'],['fM','Notiz',p.note||'','area']])+btns(!isNew),()=>{
+    $('fOk').onclick=()=>{const n=$('fN').value.trim();if(!n)return $('fN').focus();change(()=>{Object.assign(p,{name:n,unit:+$('fU').value,paid:num($('fZ').value),note:$('fM').value.trim()});if(isNew)C().people.push(p)});close()};
+    if(!isNew)$('fDel').onclick=()=>{if($('fDel').dataset.c){change(()=>C().people=C().people.filter(x=>x!==p));close()}else{$('fDel').dataset.c=1;$('fDel').textContent='Wirklich löschen?'}};
+  });
+}
+function editG(id){
+  const isNew=!id,g=isNew?{id:uid('g'),name:'',regs:{},plan:{}}:C().groups.find(x=>x.id===id);
+  open(isNew?'Neue Gruppe':g.name,form([['fN','Name',g.name]])+btns(!isNew),()=>{
+    $('fOk').onclick=()=>{const n=$('fN').value.trim();if(!n)return $('fN').focus();change(()=>{g.name=n;if(isNew)C().groups.push(g)});close()};
+    if(!isNew)$('fDel').onclick=()=>{if($('fDel').dataset.c){change(()=>C().groups=C().groups.filter(x=>x!==g));close()}else{$('fDel').dataset.c=1;$('fDel').textContent='Wirklich löschen?'}};
+  });
+}
+$('layer').onclick=e=>{const b=e.target.closest('[data-l]');if(b){layer=b.dataset.l;matrix()}};
+$('copyPlan').onclick=()=>{const b=$('copyPlan');if(!b.dataset.c){b.dataset.c=1;b.textContent='Tatsächlich wird überschrieben – nochmal tippen';b.classList.add('danger');setTimeout(()=>{delete b.dataset.c;b.textContent='Plan als tatsächlich übernehmen';b.classList.remove('danger')},4000);return}
+  delete b.dataset.c;b.textContent='Plan als tatsächlich übernehmen';b.classList.remove('danger');change(()=>[...C().people,...C().groups].forEach(x=>x.regs={...x.plan}));toast('Plan übernommen')};
+$('addP').onclick=()=>editP();$('addG').onclick=()=>editG();$('addT').onclick=()=>editT();
+$('edSeason').onclick=()=>open('Abrechnung',form([['fS','Titel',C().title],['fC','Verein',S.club],['fBn','Vereinskonto: Kontoinhaber',S.bank?.name||S.club||''],['fBi','Vereinskonto: IBAN',fmtIban(S.bank?.iban||''),'text','autocomplete="off"']])+'<p class="cmp" style="margin:0">Mit Vereinskonto bekommt das PDF pro Mitglied einen GiroCode zum Bezahlen.</p>'+btns(false),()=>{$('fOk').onclick=()=>{change(()=>{C().title=$('fS').value.trim()||C().title;S.club=$('fC').value.trim();S.bank={name:$('fBn').value.trim(),iban:$('fBi').value.replace(/\s/g,'').toUpperCase()}});close()}});
+
+/* ---------- Mitglieder ---------- */
+function pState(p){const soll=pTot(p),d=r2((p.paid||0)+carryIn(p)-soll);
+  if(p.settled)return ['n','Erledigt',d];
+  if(carriedOut(p))return ['n',(d<0?eur(-d)+' offen':d>0?eur(d)+' Guthaben':'Ausgeglichen')+' → '+S.seasons[sIdx()+1].title,0];
+  return d===0?['g','Ausgeglichen',d]:d<0?['r',eur(-d)+' offen',d]:['o',eur(d)+' zurück',d]}
+function msg(p){const soll=pTot(p),plan=pTot(p,'plan'),ci=carryIn(p),d=r2((p.paid||0)+ci-soll),starts=C().tournaments.filter(t=>p.regs[t.id]||p.plan[t.id]);
+  const line=t=>{const a=p.regs[t.id]||0,b=p.plan[t.id]||0;return `• ${t.name}: ${a?eur(a*fee(t)):'0,00 €'}${a===b?'':!a?` (abgemeldet, geplant ${eur(b*fee(t))})`:!b?' (nachgemeldet)':` (geplant ${eur(b*fee(t))})`}`};
+  return `Hallo ${p.name},\n\nhier deine Startgelder (${C().title}):\n${starts.map(line).join('\n')||'• keine Starts'}\n\n${r2(plan)!==r2(soll)?`Geplant: ${eur(plan)}\nNach Anmeldung: ${eur(soll)}`:`Gesamt: ${eur(soll)}`}${ci?`\n${ci>0?'Guthaben':'Rest'} aus ${S.seasons[sIdx()-1].title}: ${ci>0?'':'−'}${eur(Math.abs(ci))}`:''}\nBereits gezahlt: ${eur(p.paid||0)}\n${d<0?`Bitte noch überweisen: ${eur(-d)}`:d>0?`Du bekommst ${eur(d)} zurück.`:'Alles ausgeglichen – danke!'}\n\nViele Grüße\n${S.club||''}`}
+function members(){
+  const i=sIdx();$('carryRow').hidden=i<1;
+  if(i>0){$('carry').checked=!!C().carry;$('carryT').textContent=`Guthaben aus ${S.seasons[i-1].title} verrechnen`;
+    const pv=S.seasons[i-1],ps=C().people.map(p=>{const q=pv.people.find(x=>x.id===p.id);return q&&!q.settled?r2((q.paid||0)+carryIn(q,pv)-sTot(pv,q)):0}).filter(Boolean);
+    $('carryS').textContent=`${ps.filter(x=>x>0).length} mit Guthaben (${eur(ps.filter(x=>x>0).reduce((a,b)=>a+b,0))}), ${ps.filter(x=>x<0).length} mit offenem Rest`}
+  const F=[];filter='alle';
+  $('mf').innerHTML=F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('');
+  const L=C().people.filter(p=>{const [c]=pState(p);return filter==='alle'||(filter==='offen'&&c==='r')||(filter==='zurueck'&&c==='o')||(filter==='ok'&&(c==='g'||c==='n'))||(filter==='chg'&&changed(p))});
+  $('ml').innerHTML=L.map(p=>{const [c,l,d]=pState(p),n=C().tournaments.filter(t=>p.regs[t.id]).length;
+    return `<div class="row" data-id="${esc(p.id)}"><div class="nm">${esc(p.name)}<small>${n} Turnier${n===1?'':'e'} · ${p.unit<1?'Tanzpaar':'Tanzmariechen'}</small></div>
+    <div><label>Geplant → Tatsächlich</label><span class="v">${r2(pTot(p,'plan'))!==r2(pTot(p))?`<span class="plan">${eur(pTot(p,'plan'))}</span>`:''}${eur(pTot(p))}</span></div>
+    <div><label for="pz-${esc(p.id)}">Gezahlt${carryIn(p)?` · ${carryIn(p)>0?'+':'−'}${eur(Math.abs(carryIn(p)))} Übertrag`:''}</label><div class="money"><input id="pz-${esc(p.id)}" data-paid="${esc(p.id)}" inputmode="decimal" value="${eur0(p.paid||0)}"><span>€</span></div></div>
+    <div><span class="badge ${c}">${esc(l)}</span></div>
+    <div class="acts"><button data-msg="${esc(p.id)}">Nachricht kopieren</button><button data-pdf="${esc(p.id)}">PDF</button>${d&&!p.settled?`<button data-set="${esc(p.id)}">${d<0?'Zahlung erhalten':'Erstattet'}</button>`:''}${p.settled?`<button data-uns="${esc(p.id)}">Wieder öffnen</button>`:''}</div>
+    ${p.note?`<div class="note">${esc(p.note)}</div>`:''}</div>`}).join('')||'<p class="empty">Niemand in dieser Auswahl.</p>';
+}
+$('carry').onchange=e=>change(()=>C().carry=e.target.checked);
+$('mf').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;members()}};
+$('ml').addEventListener('change',e=>{const id=e.target.dataset.paid;if(!id)return;const p=C().people.find(x=>x.id===id);change(()=>p.paid=num(e.target.value))});
+$('ml').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.paid)e.target.blur()});
+$('ml').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const P=id=>C().people.find(x=>x.id===id);
+  if(b.dataset.msg)copy(msg(P(b.dataset.msg)),'Nachricht kopiert');
+  if(b.dataset.pdf)memberPdf(P(b.dataset.pdf),b);
+  if(b.dataset.set){const p=P(b.dataset.set);change(()=>p.paid=Math.max(0,r2(pTot(p)-carryIn(p))));toast('Auf Startgelder gesetzt')}
+  if(b.dataset.uns){const p=P(b.dataset.uns);change(()=>p.settled=false)}
+});
+
+/* ---------- Überweisungen ---------- */
+function epc(t,amt){return ['BCD','002','1','SCT','',(t.recipient||t.name).slice(0,70),t.iban,'EUR'+amt.toFixed(2),'','',(t.purpose||'').slice(0,140)].join('\n')}
+function qrSvg(txt){try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(txt,'Byte');q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
+const fmtIban=i=>String(i||'').replace(/(.{4})/g,'$1 ').trim();
+function transfers(){
+  $('tl').innerHTML=C().tournaments.map(t=>{const tot=r2(tTot(t)),sent=t.sent||0,d=r2(tot-sent);
+    const [c,l]=d>0?['r',eur(d)+' überweisen']:d<0?['o',eur(-d)+' zurückfordern']:['g','Ausgeglichen'];
+    const date=t.date?new Date(t.date+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'}):'';
+    return `<article class="tc"><h3>${esc(t.name)}<span class="sp"></span><span class="badge ${c}">${esc(l)}</span></h3>
+    ${date?`<div style="color:var(--sub);margin-top:-8px">${esc(date)}</div>`:''}
+    ${r2(tTot(t,'plan'))!==tot?`<div class="was">Geplant <b>${eur(tTot(t,'plan'))}</b> · nach Anmeldung ${tot>tTot(t,'plan')?'+':'−'}${eur(Math.abs(tot-tTot(t,'plan')))}</div>`:''}
+    <div class="split"><div><span>Mariechen & Paare</span><b>${eur0(tSolo(t))} €</b></div><div><span>Gruppen</span><b>${eur0(tGrp(t))} €</b></div><div><span>Gesamt</span><b>${eur0(tot)} €</b></div></div>
+    <div class="pay"><div class="kv">
+      <div><p><span>Empfänger</span>${esc(t.recipient||'—')}</p></div>
+      <div><p><span>IBAN</span>${esc(fmtIban(t.iban)||'—')}</p>${t.iban?`<button data-c="${esc(t.iban)}">Kopieren</button>`:''}</div>
+      <div><p><span>Verwendungszweck</span>${esc(t.purpose||'—')}</p>${t.purpose?`<button data-c="${esc(t.purpose)}">Kopieren</button>`:''}</div>
+      <div><p><span>${d>0?'Offener Betrag':'Betrag'}</span>${eur(d>0?d:tot)}</p><button data-c="${(d>0?d:tot).toFixed(2).replace('.',',')}">Kopieren</button></div>
+    </div>${d>0&&t.iban?`<div class="qr">${qrSvg(epc(t,d))}<small>GiroCode · ${eur(d)}</small></div>`:''}</div>
+    <div class="foot"><label for="ts-${esc(t.id)}" style="font-size:14px;color:var(--sub)">Bereits überwiesen</label><div class="money"><input id="ts-${esc(t.id)}" data-sent="${esc(t.id)}" inputmode="decimal" value="${eur0(sent)}"><span>€</span></div><span class="sp"></span>${d?`<button class="${d>0?'p':'q'}" data-book="${esc(t.id)}">${d>0?'Als überwiesen buchen':'Erstattung erhalten'}</button>`:''}<button class="q" data-et="${esc(t.id)}">Bearbeiten</button></div>
+    </article>`}).join('');
+}
+$('tl').addEventListener('change',e=>{const id=e.target.dataset.sent;if(!id)return;const t=C().tournaments.find(x=>x.id===id);change(()=>t.sent=num(e.target.value))});
+$('tl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.sent)e.target.blur()});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c!==undefined)copy(b.dataset.c);
+  if(b.dataset.book){const t=C().tournaments.find(x=>x.id===b.dataset.book);change(()=>t.sent=r2(tTot(t)));toast('Gebucht')}
+  if(b.dataset.et)editT(b.dataset.et);
+});
+
+/* ---------- PDF ---------- */
+const LIBS=['vendor/jspdf.umd.min.js','vendor/jspdf.plugin.autotable.min.js'];
+let libP=null;
+const loadLibs=()=>libP||(libP=LIBS.reduce((p,src)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{libP=null;no(new Error('lib'))};document.head.appendChild(s)})),Promise.resolve()));
+const dl={save:async({filename,data})=>{saveBlob(filename,data);return{status:'saved'}}};
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice.catch(()=>{});instEv=null;$('inst').hidden=true};
+addEventListener('appinstalled',()=>{$('inst').hidden=true;toast('App installiert')});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const PARTS=[['p1','Anmeldungen',true],['p2','Mitglieder-Abrechnung',true],['p3','Überweisungen mit GiroCode',true],['p4','Saisonübersicht (alle Hälften)',false],['p5','Abrechnung je Mitglied (eine Seite pro Person)',false]];
+$('pdf').onclick=()=>{loadLibs().catch(()=>{});
+  open('PDF exportieren',`<p class="cmp" style="margin:0">${esc(C().title)} · ${esc(S.club||'')}</p><div class="opts">${PARTS.map(([id,l,on])=>`<label class="chk"><input type="checkbox" id="${id}" ${on?'checked':''}> ${l}</label>`).join('')}</div><div class="btns"><span class="sp"></span><button class="p" id="fOk">PDF erstellen</button></div>`,()=>{
+    $('fOk').onclick=async()=>{const sel=Object.fromEntries(PARTS.map(([id])=>[id,$(id).checked]));if(!Object.values(sel).some(Boolean))return toast('Bitte etwas auswählen');
+      const b=$('fOk');b.disabled=true;b.textContent='Wird erstellt …';
+      try{await loadLibs();const doc=makePdf(sel);const name=`Startgelder ${C().title} ${new Date().toLocaleDateString('de-DE')}.pdf`.replace(/[\/:]/g,'-');
+        if(!dl){toast('PDF-Export ist hier nicht verfügbar');b.disabled=false;b.textContent='PDF erstellen';return}
+        await dl.save({filename:name,data:doc.output('blob')});close();toast('PDF gespeichert')}
+      catch(e){const c=e?.code;toast(c==='declined'?'Abgebrochen':c==='host_unavailable'?'Bitte im Browser öffnen, um zu speichern':e?.message==='lib'?'PDF-Bibliothek nicht erreichbar':'PDF konnte nicht gespeichert werden');b.disabled=false;b.textContent='PDF erstellen'}};
+  });
+};
+function makePdf(sel){
+  const onlyM=sel.p5&&!sel.p1&&!sel.p2&&!sel.p3&&!sel.p4;
+  const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:onlyM?'portrait':'landscape',unit:'mm',format:'a4'});
+  const W=297,M=14,T=C().tournaments,ink=[29,29,31],sub=[110,110,115],blue=[0,122,255],line=[229,229,234];
+  const e2=n=>eur(n).replace(/\u00a0/g,' '),e0=n=>eur0(n)+' €';
+  const clean=s=>String(s??'').replace(/[→]/g,'->').replace(/[\u2212]/g,'-').replace(/[\u00a0\u202f]/g,' ');
+  let first=true;
+  const head=(title)=>{if(!first)doc.addPage('a4','landscape');first=false;
+    doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(...ink);doc.text(clean(title),M,M+6);
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...sub);
+    doc.text(clean(`${S.club||''} · Startgelder ${C().title} · Stand ${new Date().toLocaleDateString('de-DE')}`),M,M+12);
+    return M+18};
+  const tbl=(y,opts)=>{doc.autoTable(Object.assign({startY:y,margin:{left:M,right:M},theme:'plain',
+    styles:{font:'helvetica',fontSize:8.5,textColor:ink,cellPadding:{top:1.1,bottom:1.1,left:2,right:2},lineColor:line,lineWidth:{bottom:.2}},
+    headStyles:{fontStyle:'bold',textColor:sub,fillColor:[247,247,250],lineWidth:{bottom:.3}},
+    footStyles:{fontStyle:'bold',fillColor:[247,247,250]},showFoot:'lastPage'},opts));return doc.lastAutoTable.finalY};
+  const kpiRow=(y,items)=>{const w=(W-2*M-(items.length-1)*4)/items.length;items.forEach(([v,l,col],i)=>{const x=M+i*(w+4);
+    doc.setFillColor(247,247,250);doc.roundedRect(x,y,w,17,2.5,2.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(...(col||ink));doc.text(clean(v),x+4,y+8);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...sub);doc.text(clean(l),x+4,y+13.5)});return y+23};
+  const red=[215,0,21],orange=[201,52,0],green=[36,138,61];
+  const frc=k=>frac(k);
+  if(sel.p1){
+    let y=head('Anmeldungen');
+    const plan=allTot('plan'),ist=allTot('regs'),dv=r2(ist-plan);
+    doc.setFontSize(10);doc.setTextColor(...ink);doc.text(clean(`Tatsächlich ${e2(ist)} · geplant ${e2(plan)}${dv?` · Abweichung ${dv>0?'+':'-'}${e2(Math.abs(dv))}`:''}`),M,y);y+=4;
+    const cell=(x,t)=>{const k=x.regs[t.id]||0,pk=x.plan[t.id]||0;return k?(x.unit===undefined?k+'× ':k===1?'':frc(k)+' · ')+e0(k*fee(t)):pk?'abgem.':''};
+    const body=[['Tanzmariechen & Tanzpaare',...T.map(()=>''),''],...C().people.map(p=>[p.name,...T.map(t=>cell(p,t)),e2(pTot(p))]),['Gruppen',...T.map(()=>''),''],...C().groups.map(g=>[g.name,...T.map(t=>cell(g,t)),e2(gTot(g))])];
+    const secRows=[0,C().people.length+1];
+    tbl(y,{styles:{font:'helvetica',fontSize:8.5,textColor:ink,cellPadding:{top:.8,bottom:.8,left:2,right:2},lineColor:line,lineWidth:{bottom:.2}},head:[['Name',...T.map(t=>clean(t.name)+'\n'+e0(fee(t))),'Summe']],body:body.map(r=>r.map(clean)),foot:[['Pro Turnier',...T.map(t=>e0(tTot(t))),e2(allTot('regs'))]],
+      columnStyles:{0:{cellWidth:34},[T.length+1]:{halign:'right',fontStyle:'bold'}},
+      didParseCell:d=>{if(d.section!=='body'&&d.column.index>0)d.cell.styles.halign=d.column.index===T.length+1?'right':'center';
+        if(d.section!=='body')return;if(secRows.includes(d.row.index)){d.cell.styles.fillColor=[247,247,250];d.cell.styles.textColor=sub;d.cell.styles.fontStyle='bold';return}
+        if(d.column.index>0&&d.column.index<=T.length){d.cell.styles.halign='center';const v=String(d.cell.raw);if(v==='abgem.')d.cell.styles.textColor=red;else if(v)d.cell.styles.textColor=blue}
+        if(d.column.index===0)d.cell.styles.fontStyle='bold'}});
+  }
+  if(sel.p2){
+    let y=head('Mitglieder-Abrechnung');
+    let open=0,refund=0;C().people.forEach(p=>{const [c,,d]=pState(p);if(c==='r')open-=d;if(c==='o')refund+=d});
+    y=kpiRow(y,[[e2(open),'Noch offen',open?red:green],[e2(refund),'Zu erstatten',refund?orange:green],[e2(C().people.reduce((a,p)=>a+(p.paid||0),0)),'Bereits gezahlt']]);
+    const hasC=C().people.some(p=>carryIn(p));
+    const si=hasC?6:5;
+    tbl(y,{head:[['Name','Starts','Geplant','Tatsächlich',...(hasC?['Übertrag']:[]),'Gezahlt','Stand','Notiz']],
+      body:C().people.map(p=>{const [c,l]=pState(p),ci=carryIn(p);return [p.name,String(T.filter(t=>p.regs[t.id]).length),e2(pTot(p,'plan')),e2(pTot(p)),...(hasC?[ci?(ci>0?'+':'−')+e2(Math.abs(ci)):'']:[]),e2(p.paid||0),l,p.note||''].map(clean)}),
+      columnStyles:Object.assign({0:{fontStyle:'bold',cellWidth:32},1:{halign:'center',cellWidth:14},[si]:{cellWidth:62}},Object.fromEntries([...Array(si-2)].map((_,i)=>[i+2,{halign:'right'}]))),
+      didParseCell:d=>{if(d.section==='head'&&d.column.index>0&&d.column.index<si)d.cell.styles.halign=d.column.index===1?'center':'right';
+        if(d.section==='body'&&d.column.index===si){d.cell.styles.halign='left';const v=String(d.cell.raw);d.cell.styles.fontStyle='bold';d.cell.styles.textColor=/offen/.test(v)&&!/->/.test(v)?red:/zurück/.test(v)?orange:/Ausgeglichen/.test(v)?green:sub}}});
+  }
+  if(sel.p3){
+    let y=head('Überweisungen an die Turniere');
+    let toSend=0,back=0;T.forEach(t=>{const d=r2(tTot(t)-(t.sent||0));if(d>0)toSend+=d;else back-=d});
+    y=kpiRow(y,[[e2(toSend),'Noch zu überweisen',toSend?red:green],[e2(back),'Zurückzufordern',back?orange:green],[e2(T.reduce((a,t)=>a+(t.sent||0),0)),'Bereits überwiesen']]);
+    const cw=(W-2*M-8)/2,ch=56;let col=0;
+    T.forEach(t=>{const tot=r2(tTot(t)),d=r2(tot-(t.sent||0));
+      if(y+ch>210-M){doc.addPage();y=M;col=0}
+      const x=M+col*(cw+8);doc.setDrawColor(...line);doc.setLineWidth(.3);doc.roundedRect(x,y,cw,ch,3,3,'S');
+      doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...ink);doc.text(clean(t.name),x+5,y+8);
+      const st=d>0?['Überweisen: '+e2(d),red]:d<0?['Zurückfordern: '+e2(-d),orange]:['Ausgeglichen',green];
+      doc.setFontSize(10);doc.setTextColor(...st[1]);doc.text(clean(st[0]),x+5,y+14);
+      const rows=[['Geplant',e2(tTot(t,'plan'))],['Tatsächlich',e2(tot)+'  (Mariechen & Paare '+e0(tSolo(t))+', Gruppen '+e0(tGrp(t))+')'],['Überwiesen',e2(t.sent||0)],['Empfänger',t.recipient||'–'],['IBAN',fmtIban(t.iban)||'–'],['Zweck',t.purpose||'–']];
+      doc.setFontSize(8.5);const qrW=d>0&&t.iban?34:0;
+      rows.forEach(([k,v],i)=>{doc.setFont('helvetica','normal');doc.setTextColor(...sub);doc.text(k,x+5,y+21+i*5.6);doc.setTextColor(...ink);
+        doc.text(doc.splitTextToSize(clean(v),cw-30-qrW)[0],x+25,y+21+i*5.6)});
+      if(qrW){try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(epc(t,d),'Byte');q.make();const n=q.getModuleCount(),s=28/n,qx=x+cw-33,qy=y+6;
+        doc.setFillColor(0,0,0);for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))doc.rect(qx+c*s,qy+r*s,s+.02,s+.02,'F');
+        doc.setFontSize(7.5);doc.setTextColor(...sub);doc.text('GiroCode',qx+14,qy+32,{align:'center'})}catch(e){}}
+      col=1-col;if(!col)y+=ch+6});
+  }
+  if(sel.p4){
+    let y=head('Saisonübersicht');
+    const ids=[];S.seasons.forEach(s=>s.people.forEach(p=>{if(!ids.includes(p.id))ids.push(p.id)}));
+    const body=ids.map(id=>{const per=S.seasons.map(s=>s.people.find(p=>p.id===id));const nm=[...per].reverse().find(Boolean).name;
+      const bal=r2(S.seasons.map((s,i)=>[s,per[i]]).filter(([s,p])=>p&&!p.settled&&!carriedOut(p,s)).reduce((a,[s,p])=>a+(p.paid||0)+carryIn(p,s)-sTot(s,p),0));const settled=per.some(p=>p&&p.settled);
+      return [nm,...per.flatMap((p,i)=>p?[e2(sTot(S.seasons[i],p)),e2(p.paid||0)]:['–','–']),settled&&!bal?'Erledigt':bal<0?e2(-bal)+' offen':bal>0?e2(bal)+' Guthaben':'Ausgeglichen'].map(clean)});
+    tbl(y,{head:[['Name',...S.seasons.flatMap(s=>[clean(s.title)+'\nStartgelder','Gezahlt']),'Stand']],body,
+      columnStyles:Object.fromEntries([...Array(S.seasons.length*2+1)].map((_,i)=>[i+1,{halign:'right'}])),
+      didParseCell:d=>{if(d.section==='head'&&d.column.index>0)d.cell.styles.halign='right';if(d.section==='body'&&d.column.index===0)d.cell.styles.fontStyle='bold';
+        if(d.section==='body'&&d.column.index===S.seasons.length*2+1){const v=String(d.cell.raw);d.cell.styles.fontStyle='bold';d.cell.styles.textColor=/offen/.test(v)?red:/Guthaben/.test(v)?orange:/Ausgeglichen/.test(v)?green:sub}}});
+  }
+  if(sel.p5)C().people.forEach(p=>{if(!first)doc.addPage('a4','portrait');first=false;memberPage(doc,p)});
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);const pw=doc.internal.pageSize.getWidth(),ph=doc.internal.pageSize.getHeight();doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...sub);doc.text(`Seite ${i} von ${n}`,pw-M,ph-7,{align:'right'})}
+  return doc;
+}
+/* ---------- PDF pro Mitglied ---------- */
+const PC={ink:[29,29,31],sub:[110,110,115],line:[229,229,234],red:[215,0,21],orange:[201,52,0],green:[36,138,61],soft:[247,247,250]};
+const pcl=s=>String(s??'').replace(/[→]/g,'->').replace(/[\u2212]/g,'-').replace(/[\u00a0\u202f]/g,' ');
+const pe=n=>eur(n).replace(/\u00a0/g,' ');
+function drawQr(doc,txt,x,y,size){try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(txt,'Byte');q.make();const n=q.getModuleCount(),s=size/n;doc.setFillColor(0,0,0);for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))doc.rect(x+c*s,y+r*s,s+.02,s+.02,'F')}catch(e){}}
+function memberPage(doc,p){
+  const W=210,M=18,{ink,sub,line,red,orange,green,soft}=PC,T=C().tournaments,i=sIdx();
+  const txt=(s,x,y,sz,st,col,o)=>{doc.setFont('helvetica',st||'normal');doc.setFontSize(sz);doc.setTextColor(...(col||ink));doc.text(pcl(s),x,y,o)};
+  txt(S.club||'',M,M,9,'bold',sub);
+  txt('Startgeld-Abrechnung',M,M+11,22,'bold');
+  txt(`${C().title} · Stand ${new Date().toLocaleDateString('de-DE')}`,M,M+18,10,'normal',sub);
+  txt(p.name,M,M+33,16,'bold');txt(p.unit<1?'Tanzpaar':'Tanzmariechen',M,M+39,10,'normal',sub);
+  const rows=T.filter(t=>p.regs[t.id]||p.plan[t.id]).map(t=>{const a=p.regs[t.id]||0,b=p.plan[t.id]||0;return [t.name,b?pe(b*fee(t)):'–',a?pe(a*fee(t)):'–',a===b?'':!a?'abgemeldet':!b?'nachgemeldet':'geändert']});
+  const soll=pTot(p),plan=pTot(p,'plan'),ci=carryIn(p),d=r2((p.paid||0)+ci-soll),out=carriedOut(p);
+  doc.autoTable({startY:M+46,margin:{left:M,right:M},theme:'plain',
+    styles:{font:'helvetica',fontSize:10,textColor:ink,cellPadding:{top:2,bottom:2,left:2,right:2},lineColor:line,lineWidth:{bottom:.2}},
+    headStyles:{fontStyle:'bold',textColor:sub,fillColor:soft},footStyles:{fontStyle:'bold',fillColor:soft},
+    head:[['Turnier','Geplant','Tatsächlich','Hinweis']],body:rows.length?rows.map(r=>r.map(pcl)):[['Keine Starts','','','']],foot:[['Summe',pe(plan),pe(soll),'']],
+    columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{cellWidth:34}},
+    didParseCell:d2=>{if(d2.section!=='body'&&(d2.column.index===1||d2.column.index===2))d2.cell.styles.halign='right';
+      if(d2.section==='body'&&d2.column.index===3){const v=String(d2.cell.raw);d2.cell.styles.textColor=v==='abgemeldet'?red:v==='nachgemeldet'?green:orange}}});
+  let y=doc.lastAutoTable.finalY+10;const lx=W-M-95,rx=W-M;
+  const line2=(l,v,b,col)=>{txt(l,lx,y,10.5,b?'bold':'normal',b?(col||ink):sub);txt(v,rx,y,10.5,b?'bold':'normal',col||ink,{align:'right'});y+=6.5};
+  line2('Startgelder tatsächlich',pe(soll));
+  if(ci)line2((ci>0?'Guthaben aus ':'Rest aus ')+S.seasons[i-1].title,(ci>0?'- ':'+ ')+pe(Math.abs(ci)));
+  line2('Bereits gezahlt','- '+pe(p.paid||0));
+  doc.setDrawColor(...ink);doc.setLineWidth(.4);doc.line(lx,y-3,rx,y-3);y+=3;
+  const res=p.settled?['Erledigt','',sub]:out?[(d<0?'Rest':'Guthaben')+' wird mit '+S.seasons[i+1].title+' verrechnet',d?pe(Math.abs(d)):'',sub]:d<0?['Bitte noch überweisen',pe(-d),red]:d>0?['Du bekommst zurück',pe(d),orange]:['Alles ausgeglichen','',green];
+  txt(res[0],lx,y,12,'bold',res[2]);if(res[1])txt(res[1],rx,y,12,'bold',res[2],{align:'right'});y+=12;
+  if(d<0&&!out&&!p.settled&&S.bank?.iban){
+    const bx=M,bw=W-2*M,bh=44;doc.setFillColor(...soft);doc.roundedRect(bx,y,bw,bh,3,3,'F');
+    const purpose=`Startgelder ${C().title} ${p.name}`;
+    txt('So kannst du überweisen',bx+6,y+9,11,'bold');
+    [['Empfänger',S.bank.name||S.club||''],['IBAN',fmtIban(S.bank.iban)],['Verwendungszweck',purpose],['Betrag',pe(-d)]].forEach(([k,v],j)=>{txt(k,bx+6,y+17+j*6,9.5,'normal',sub);txt(v,bx+42,y+17+j*6,9.5,'normal')});
+    drawQr(doc,epc({recipient:S.bank.name||S.club,iban:S.bank.iban,purpose},-d),bx+bw-38,y+4,32);txt('GiroCode',bx+bw-22,y+40.5,7.5,'normal',sub,{align:'center'});y+=bh+10}
+  txt('Viele Grüße',M,y+4,10.5);txt(S.club||'',M,y+10,10.5,'bold');
+}
+async function memberPdf(p,b){
+  const lab=b.textContent;b.disabled=true;b.textContent='…';
+  try{await loadLibs();const doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});memberPage(doc,p);
+    if(!dl){toast('PDF-Export ist hier nicht verfügbar');return}
+    await dl.save({filename:`Startgelder ${C().title} - ${p.name}.pdf`.replace(/[\/:]/g,'-'),data:doc.output('blob')});toast('PDF gespeichert')}
+  catch(e){const c=e?.code;toast(c==='declined'?'Abgebrochen':c==='host_unavailable'?'Bitte im Browser öffnen, um zu speichern':e?.message==='lib'?'PDF-Bibliothek nicht erreichbar':'PDF konnte nicht gespeichert werden')}
+  finally{b.disabled=false;b.textContent=lab}
+}
+
+/* ---------- Tabs & Render ---------- */
+function setView(v){view=v;$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['anm','mit','ueb','sai'].forEach(k=>$('v-'+k).hidden=k!==v);if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)};
+function seasons(){
+  $('seas').innerHTML=S.seasons.map(s=>`<button data-s="${esc(s.id)}" aria-pressed="${s===C()}">${esc(s.title)}</button>`).join('')+`<button data-s="+" aria-label="Neue Hälfte anlegen">＋</button>`;
+}
+$('seas').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;
+  if(b.dataset.s!=='+'){S.cur=b.dataset.s;render();return}
+  const last=S.seasons[S.seasons.length-1],n=S.seasons.length+1;
+  open('Neue Hälfte',form([['fS','Titel','Hälfte '+n]])+'<p class="cmp" style="margin:0">Mitglieder und Gruppen werden übernommen, ohne Anmeldungen. Turniere legst du neu an.</p>'+btns(false),()=>{$('fOk').onclick=()=>{
+    change(()=>{const id=uid('h');S.seasons.push({id,title:$('fS').value.trim()||'Hälfte '+n,carry:true,tournaments:[],people:last.people.map(p=>({id:p.id,name:p.name,unit:p.unit,paid:0,note:'',regs:{},plan:{}})),groups:last.groups.map(g=>({id:g.id,name:g.name,regs:{},plan:{}}))});S.cur=id});close()}});
+};
+/* ---------- Saison ---------- */
+function season(){
+  const ids=[];S.seasons.forEach(s=>s.people.forEach(p=>{if(!ids.includes(p.id))ids.push(p.id)}));
+  const rows=ids.map(id=>{const per=S.seasons.map(s=>s.people.find(p=>p.id===id));const nm=[...per].reverse().find(Boolean).name;
+    const last=S.seasons.map((s,i)=>[s,per[i]]).filter(([s,p])=>p&&!p.settled&&!carriedOut(p,s));
+    const bal=last.reduce((a,[s,p])=>a+(p.paid||0)+carryIn(p,s)-sTot(s,p),0);const settled=per.some(p=>p&&p.settled);
+    return {nm,per,bal:r2(bal),settled}});
+  const T=rows.reduce((a,r)=>a+r.bal,0);
+  $('sv').innerHTML=`<table class="st"><thead><tr><th class="l">Name</th>${S.seasons.map(s=>`<th>${esc(s.title)}<small>Startgelder · gezahlt</small></th>`).join('')}<th>Stand</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l">${esc(r.nm)}</td>${r.per.map((p,i)=>`<td>${p?`${eur(sTot(S.seasons[i],p))}<small>${eur(p.paid||0)}</small>`:'<small>–</small>'}</td>`).join('')}<td>${r.settled&&!r.bal?'<span class="badge n">Erledigt</span>':`<span class="badge ${r.bal<0?'r':r.bal>0?'o':'g'}">${r.bal<0?eur(-r.bal)+' offen':r.bal>0?eur(r.bal)+' Guthaben':'Ausgeglichen'}</span>`}</td></tr>`).join('')}</tbody><tfoot><tr><td class="l">Gesamt</td>${S.seasons.map(s=>`<td>${eur(s.people.reduce((a,p)=>a+sTot(s,p),0))}<small>${eur(s.people.reduce((a,p)=>a+(p.paid||0),0))}</small></td>`).join('')}<td>${eur(T)}</td></tr></tfoot></table>`;
+}
+function render(){
+  document.title='Startgelder '+(C().title||'');
+  $('edSeason').textContent=[C().title,S.club].filter(Boolean).join(' · ');
+  $('undo').disabled=!hist.length;
+  $('welcome').hidden=S.seasons.some(s=>s.people.length||s.tournaments.length);
+  seasons();kpis();matrix();members();transfers();season();
+}
+const start=d=>{if(d&&d.S&&d.S.rev>S.rev){S=d.S;migrate()}if(d&&d.cur&&S.seasons.some(s=>s.id===d.cur))S.cur=d.cur;if(d&&d.view)view=d.view;if(d&&d.layer)layer=d.layer;const hv=location.hash.slice(1);if(['anm','mit','ueb','sai'].includes(hv))view=hv;setView(view);render()};
+start({});
+}
+</script>
+</body>
+</html>
